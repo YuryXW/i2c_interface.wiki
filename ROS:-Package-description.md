@@ -116,7 +116,43 @@ In case you didn't disable this behavior for slave device, several services will
 ### Services:
 
 ```/node_name/slave_device/read_bytes``` (type: i2c_interface/DeviceReadBytes)
-Request: int32 bytesToRead
-         bool publish
-Response: string data
+
+This service provides reading data as bytes from I2C slave. You must specify the number of bytes to read in 'bytesToRead'. If 'publish' is set to 'true', response will be published to a corresponding recv topic (if exists), making it possible to record it via rosbag.
+Returns data received as uint8 array, and number of bytes received.
+In case of an error, received bytes number will be the following:
+-1: IO error occurred.
+-2: Setting slave address failed
+-3: Error accessing I2C device file.
+
+```/node_name/slave_device/read_string``` (type: i2c_interface/DeviceReadString)
+
+This service provides reading data as bytes from I2C slave. You must specify the number of bytes to read in 'bytesToRead'. If 'publish' is set to 'true', response will be published to a corresponding recv topic (if exists), making it possible to record it via rosbag.
+Returns data received as string, and number of bytes received.
+In case of an error, received bytes number will be the following:
+-1: IO error occurred.
+-2: Setting slave address failed
+-3: Error accessing I2C device file.
+
+```/node_name/slave_device/write_bytes``` (type: i2c_interface/DeviceWriteBytes)
+
+This service will send data to I2C slave device as bytes. If 'publish' is set to true, data will be published to corresponding 'send' topic (if exists), thus making it possible to record it via rosbag. Note, that in this case the result will always be 'success' due to nature of how topics work.
+Returns number of bytes written, or an error code in case something pawsibly went wrong:
+-1: IO error occurred.
+-2: Setting slave address failed
+-3: Error accessing I2C device file.
+
+```/node_name/slave_device/write_string``` (type: i2c_interface/DeviceWriteString)
+This service will send data to I2C slave device as string. If 'publish' is set to true, data will be published to corresponding 'send' topic (if exists), thus making it possible to record it via rosbag. Note, that in this case the result will always be 'success' due to nature of how topics work.
+Returns number of bytes written, or an error code in case something pawsibly went wrong:
+-1: IO error occurred.
+-2: Setting slave address failed
+-3: Error accessing I2C device file.
+
+```/node_name/slave_device/set_poll```
+
+Sets the poll rate and number of bytes to read in each interval.
+
+```/node_name/slave_device/stop_poll```
+
+Stops the poll. This is an empty service containing no messages.
 
