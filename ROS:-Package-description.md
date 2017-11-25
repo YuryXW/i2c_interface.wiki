@@ -46,7 +46,11 @@ If true, node will keep I2C device file opened. It seems this does not prevent a
 programs from userspace assessing same I2C bus as well, so this is set to 'true' by default (speeds things up a little). Set it to 'false' it enable opening and closing I2C device file for each transaction, of in case you encouter some problems.
 
 ## 4.2.2 Slave device specific parameters
+### Note:
+
 You specify your slave devices by creating a branch in parameter tree (```device/your_device_name```). Node will automatically detect all devices specified. To add a device, it is mandatory to provide it's address by setting the parameter ```device/slave_device_name/address```. This will register your device in the node for further actions. You may pick any name for slave device you want. Address should be the slave I2C address. Remember, you can't have two devices with the same slave address on one I2C bus without them creating a lot of trouble.
+
+### Parameters:
 
 ```device/slave_device_name/address``` (hexadecimal number)
 
@@ -93,7 +97,7 @@ If this parameter is set and is greater than zero, it will mark a need to create
 Set this parameter to a count of bytes you need to receive periodically. The node will automatically publish data
 to any corresponding 'recv' topics you've created. Note, that even if no topics are set up, device will be polled any way,
 
-```device/slave_device_name/request/rate (integer)
+```device/slave_device_name/request/rate (integer)```
 
 Request rate of polling in milliseconds. Can be set to zero to poll as fast as you can, but not recommended.
 
