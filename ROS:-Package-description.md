@@ -25,4 +25,8 @@ In general, this thingamajig is most suitable for testing and learning purposes.
  TBA
 # 3. Tutorials
  TBA
-# 4.
+# 4. ROS API
+## 5.1 i2c_interface_node
+This is a default name of the node, you can and is expected to overwrite it via launch file usage. One node controls one I2C bus, in case you need to have an access to several I2C buses (like /dev/i2c-0 and /dev/i2c-1), use separate node for each bus.
+
+Node works by providing each I2C device its own topic and service branch (depends on setup), and makes it possible to communicate between ROS and I2C device either using publishing to topics or using provided services to write string or byte data.
