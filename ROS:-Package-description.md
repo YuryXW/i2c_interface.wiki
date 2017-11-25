@@ -59,7 +59,7 @@ Examples:
 
 This parameter is mandatory to set up and register I2C slave device in the node.
 
-```device/slave_device_name/address```` (boolean, default true)
+```device/slave_device_name/address``` (boolean, default true)
 
 Set this parameter to 'true' to enable services on the particular I2C slave (to send and receive data or setting poll interval). You can set it to 'false' to prevent ROS service space being "flooded" with services for devices you don't want (for example if you just want to poll a device periodically and publish result to a topic).
 
@@ -87,4 +87,14 @@ If this parameter is set and is not empty, this topic will be set for correspond
 
 Note: you can set up 'string' and 'bytes' topics at the same time. Topics can be global, and you can publish and subscribe to the same topics for multiple I2C devices in case you need this kind of thing.
 
+```device/slave_device_name/request/bytes``` (integer)
 
+If this parameter is set and is greater than zero, it will mark a need to create periodic polling of I2C slave device.
+Set this parameter to a count of bytes you need to receive periodically. The node will automatically publish data
+to any corresponding 'recv' topics you've created. Note, that even if no topics are set up, device will be polled any way,
+
+```device/slave_device_name/request/rate (integer)
+
+Request rate of polling in milliseconds. Can be set to zero to poll as fast as you can, but not recommended.
+
+# 4.3 Services
