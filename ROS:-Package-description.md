@@ -115,20 +115,20 @@ There are four topics in general you can specify for each device:
 
 ```send_string_topic``` (type: std_msgs/String)
 
-This topic is specified by ```device/slave_device_name/send_topic/string``` parameter. You can send string data to corresponding I2C device by publishing to this topic.
+Name of this topic is specified by ```device/slave_device_name/send_topic/string``` parameter. You can send string data to corresponding I2C device by publishing to this topic.
 
 
 ```send_bytes_topic``` (type: std_msgs/UInt8MultiArray)
 
-This topic is specified by ```device/slave_device_name/send_topic/bytes``` parameter. You can send string data to corresponding I2C device by publishing to this topic.
+Name of this topic is specified by ```device/slave_device_name/send_topic/bytes``` parameter. You can send string data to corresponding I2C device by publishing to this topic.
 
 ```recv_string_topic``` (type: std_msgs/String)
 
-This topic is specified by ```device/slave_device_name/send_topic/string``` parameter. Data obtained from I2C slave will be published to this one.
+Name of this topic is specified by ```device/slave_device_name/send_topic/string``` parameter. Data obtained from I2C slave will be published to this one.
 
 ```recv_string_topic``` (type: std_msgs/UInt8MultiArray)
 
-This topic is specified by ```device/slave_device_name/send_topic/bytes``` parameter. Data obtained from I2C slave will be published to this one.
+Name of this topic is specified by ```device/slave_device_name/send_topic/bytes``` parameter. Data obtained from I2C slave will be published to this one.
 
 
 # 4.4 Services
