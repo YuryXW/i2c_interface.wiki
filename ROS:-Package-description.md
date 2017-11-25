@@ -177,11 +177,11 @@ Returns number of bytes written, or an error code in case something pawsibly wen
 -2: Setting slave address failed
 -3: Error accessing I2C device file.
 
-```/node_name/slave_device/set_poll``` (i2c_interface/DeviceSetPoll)
+```/node_name/slave_device/set_poll``` (type: i2c_interface/DeviceSetPoll)
 
 Sets the poll rate and number of bytes to read in each interval.
 
-```/node_name/slave_device/stop_poll``` (i2c_interface/DeviceStopPoll)
+```/node_name/slave_device/stop_poll``` (type: i2c_interface/DeviceStopPoll)
 
 Stops the poll. This is an empty service containing no messages.
 
