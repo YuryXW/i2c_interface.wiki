@@ -1,3 +1,14 @@
+This node provides interface for I2C devices via ROS topics and services.
+
+* Maintainer: Yury D. <SoulCrash@yandex.ru>
+* Author: Yury D.
+* Licence: MIT
+* Source: https://github.com/YuryXW/i2c_interface
+* Status: Maintained
+* Tested on: ROS Kinetic
+
+# 1. Node summary
+
 This node provides a simple interface for I2C devices. While there is no direct advantage over writing your own node incorporating I2C, this node still may be handy in several situations.
 
 Node sets up topic branch and service branch for each I2C device specified, and gives you a possibility to interract with I2C devices either via topics or services.
@@ -9,3 +20,9 @@ Only the I2C Master mode is supported for this node, since many single board com
 Tested on Orange PI Lite, Orange PI Zero and Raspberry PI 2.
 
 In general, this thingamajig is most suitable for testing and learning purposes.
+
+# 2. Installation
+ TBA
+# 3. Tutorials
+ TBA
+# 4.
