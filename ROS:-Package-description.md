@@ -101,4 +101,22 @@ to any corresponding 'recv' topics you've created. Note, that even if no topics 
 
 Request rate of polling in milliseconds. Can be set to zero to poll as fast as you can, but not recommended.
 
-# 4.3 Services
+# 4.3 Topics
+
+# 4.4 Services
+## 4.4.1 General services
+ 
+There are none for the moment.
+
+## 4.4.2 Slave device specific services.
+### Note:
+
+In case you didn't disable this behavior for slave device, several services will be created for each of your I2C slaves in corresponding namespace branch. You can use these services to send data to and from I2C Slave, and also set polling.
+
+### Services:
+
+```/node_name/slave_device/read_bytes``` (type: i2c_interface/DeviceReadBytes)
+Request: int32 bytesToRead
+         bool publish
+Response: string data
+
