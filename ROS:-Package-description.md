@@ -170,6 +170,7 @@ Returns number of bytes written, or an error code in case something pawsibly wen
 -3: Error accessing I2C device file.
 
 ```/node_name/slave_device/write_string``` (type: i2c_interface/DeviceWriteString)
+
 This service will send data to I2C slave device as string. If 'publish' is set to true, data will be published to corresponding 'send' topic (if exists), thus making it possible to record it via rosbag. Note, that in this case the result will always be 'success' due to nature of how topics work.
 Returns number of bytes written, or an error code in case something pawsibly went wrong:
 -1: IO error occurred.
