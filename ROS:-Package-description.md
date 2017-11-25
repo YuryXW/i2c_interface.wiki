@@ -46,3 +46,45 @@ If true, node will keep I2C device file opened. It seems this does not prevent a
 programs from userspace assessing same I2C bus as well, so this is set to 'true' by default (speeds things up a little). Set it to 'false' it enable opening and closing I2C device file for each transaction, of in case you encouter some problems.
 
 ## 4.2.2 Slave device specific parameters
+You specify your slave devices by creating a branch in parameter tree (```device/your_device_name```). Node will automatically detect all devices specified. To add a device, it is mandatory to provide it's address by setting the parameter ```device/slave_device_name/address```. This will register your device in the node for further actions. You may pick any name for slave device you want. Address should be the slave I2C address. Remember, you can't have two devices with the same slave address on one I2C bus without them creating a lot of trouble.
+
+```device/slave_device_name/address``` (hexadecimal number)
+
+I2C address of your slave device. Note, this is a hexadecimal number, node is expecting it and will understand it as hexadecimal value only! Don't use any '0x', '$', '#' or other HEX special marks.
+Examples: 
+
+```<param name="device/alice/address" value="11" />```
+
+```<param name="device/bob/address" value="1F" />```
+
+This parameter is mandatory to set up and register I2C slave device in the node.
+
+```device/slave_device_name/address```` (boolean, default true)
+
+Set this parameter to 'true' to enable services on the particular I2C slave (to send and receive data or setting poll interval). You can set it to 'false' to prevent ROS service space being "flooded" with services for devices you don't want (for example if you just want to poll a device periodically and publish result to a topic).
+
+```device/slave_device_name/recv_topic/bytes``` (string)
+
+This parameter specifies topic to publish bytes received from I2C device.
+If this parameter is set and is not empty, this topic will be set for corresponding device.
+
+```device/slave_device_name/recv_topic/string``` (string)
+
+This parameter specifies topic to publish string received from I2C device.
+If this parameter is set and is not empty, this topic will be set for corresponding device.
+
+
+```device/slave_device_name/send_topic/bytes``` (string)
+
+This parameter specifies topic for sending bytes to I2C device.
+If this parameter is set and is not empty, this topic will be set for corresponding device.
+
+
+```device/slave_device_name/send_topic/string``` (string)
+
+This parameter specifies topic for sending string to I2C device.
+If this parameter is set and is not empty, this topic will be set for corresponding device.
+
+Note: you can set up 'string' and 'bytes' topics at the same time. Topics can be global, and you can publish and subscribe to the same topics for multiple I2C devices in case you need this kind of thing.
+
+
