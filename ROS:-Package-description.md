@@ -102,6 +102,34 @@ to any corresponding 'recv' topics you've created. Note, that even if no topics 
 Request rate of polling in milliseconds. Can be set to zero to poll as fast as you can, but not recommended.
 
 # 4.3 Topics
+## 4.3.1 General topics
+
+There are none for the moment.
+
+## 4.3.2 Slave device specific topics
+### Note:
+
+You specify these topic names in your node parameters, there are no default names for then. Topics can be global or can be in specific namespace, this is up to you. Biggest advantage of topics is that they can be used on devices without i2c_interface package installed and without exporting services, like android phones or remote ROS machines with different package sets (this happens sometimes). Disadvantage is that due to nature of topics and I2C being master driven bus, you can't read data from I2C slave until master requests it either via service or setting poll intervals.
+
+There are four topics in general you can specify for each device:
+
+```send_string_topic``` (type: std_msgs/String)
+
+This topic is specified by ```device/slave_device_name/send_topic/string``` parameter. You can send string data to corresponding I2C device by publishing to this topic.
+
+
+```send_bytes_topic``` (type: std_msgs/UInt8MultiArray)
+
+This topic is specified by ```device/slave_device_name/send_topic/bytes``` parameter. You can send string data to corresponding I2C device by publishing to this topic.
+
+```recv_string_topic``` (type: std_msgs/String)
+
+This topic is specified by ```device/slave_device_name/send_topic/string``` parameter. Data obtained from I2C slave will be published to this one.
+
+```recv_string_topic``` (type: std_msgs/UInt8MultiArray)
+
+This topic is specified by ```device/slave_device_name/send_topic/bytes``` parameter. Data obtained from I2C slave will be published to this one.
+
 
 # 4.4 Services
 ## 4.4.1 General services
@@ -148,11 +176,14 @@ Returns number of bytes written, or an error code in case something pawsibly wen
 -2: Setting slave address failed
 -3: Error accessing I2C device file.
 
-```/node_name/slave_device/set_poll```
+```/node_name/slave_device/set_poll``` (i2c_interface/DeviceSetPoll)
 
 Sets the poll rate and number of bytes to read in each interval.
 
-```/node_name/slave_device/stop_poll```
+```/node_name/slave_device/stop_poll``` (i2c_interface/DeviceStopPoll)
 
 Stops the poll. This is an empty service containing no messages.
 
+# 5. Troubleshooting and bugs
+
+Please, feel free to use [Github](https://github.com/YuryXW/i2c_interface/issues/new) to report any bug, it will be much appreciated. However, since I do not own Tango Device, there might be a large delay in fixing any issue found.
